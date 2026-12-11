@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Thanks() {
   return (
     <main className="mx-auto max-w-lg px-5 py-24 text-center">
@@ -7,9 +9,9 @@ export default function Thanks() {
       <p className="mt-4 text-neutral-400">
         Thanks for applying. We will be in touch.
       </p>
-      <link href="/" className="mt-8 inline-block text-red-500 hover:underline">
+      <Link href="/" className="mt-8 inline-block text-red-500 hover:underline">
         Submit another
-      </link>
+      </Link>
     </main>
   );
 }
