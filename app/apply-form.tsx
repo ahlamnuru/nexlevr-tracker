@@ -29,6 +29,7 @@ export default function ApplyForm() {
         name="portfolio_url"
         placeholder="Portfolio or GitHub link (optional)"
         className={field}
+        maxLength={300}
       />
       <textarea
         name="message"
