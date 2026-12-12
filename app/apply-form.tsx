@@ -14,7 +14,7 @@ export default function ApplyForm() {
   return (
     <form action={formAction} className="flex flex-col gap-4">
       <input name="full_name" placeholder="Full name" required className={field} maxLength={100} />
-      <input name="email" type="email" placeholder="Email" required className={field} />
+      <input name="email" type="email" placeholder="Email" required className={field} maxLength={200} />
       <select name="domain" required defaultValue="" className={field}>
         <option value="" disabled>
           Choose a domain
