@@ -36,6 +36,7 @@ export default function ApplyForm() {
         rows={4}
         placeholder="Why do you want to join? (optional)"
         className={field}
+        maxLength={1000}
       />
       {state.error && <p className="text-sm text-red-500">{state.error}</p>}
       <button
