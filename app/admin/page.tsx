@@ -40,7 +40,8 @@ async function AdminContent() {
     .select("*")
     .order("created_at", { ascending: false });
 
-  if (error) return <p className="text-red-500">Could not load applications.</p>;
+  if (error)
+    return <p className="text-red-500">Could not load applications.</p>;
 
   const apps = (data ?? []) as Application[];
   const groups: Record<string, Application[]> = {};
@@ -53,11 +54,15 @@ async function AdminContent() {
           Applications <span className="text-red-600">({apps.length})</span>
         </h1>
         <form action={logout}>
-          <button className="text-sm text-neutral-400 hover:text-white">Log out</button>
+          <button className="text-sm text-neutral-400 hover:text-white">
+            Log out
+          </button>
         </form>
       </div>
 
-      {apps.length === 0 && <p className="text-neutral-500">No applications yet.</p>}
+      {apps.length === 0 && (
+        <p className="text-neutral-500">No applications yet.</p>
+      )}
 
       {Object.entries(groups).map(([domain, list]) => (
         <section key={domain} className="mb-10">
@@ -73,10 +78,18 @@ async function AdminContent() {
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="font-bold">{a.full_name}</p>
                   <p className="text-xs text-neutral-500">
-                    {new Date(a.created_at).toLocaleString("en-GB", { timeZone: "UTC" })} UTC
+                    {new Date(a.created_at).toLocaleString("en-GB", {
+                      timeZone: "UTC",
+                    })}{" "}
+                    UTC
                   </p>
                 </div>
-                <p className="text-sm text-neutral-400">{a.email}</p>
+                <a
+                  href={`mailto:${a.email}`}
+                  className="block text-sm text-neutral-400 hover:text-white"
+                >
+                  {a.email}
+                </a>
                 {a.portfolio_url && (
                   <a
                     href={a.portfolio_url}
@@ -88,7 +101,9 @@ async function AdminContent() {
                   </a>
                 )}
                 {a.message && (
-                  <p className="mt-3 whitespace-pre-wrap text-sm text-neutral-300">{a.message}</p>
+                  <p className="mt-3 whitespace-pre-wrap text-sm text-neutral-300">
+                    {a.message}
+                  </p>
                 )}
               </article>
             ))}
