@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nexlevr Internship Application Tracker
 
-## Getting Started
+Intermediate track, Quest 1 of the Nexlevr AI-Native Full Stack internship. It's a small app to collect and review internship applications.
 
-First, run the development server:
+**Live site:** https://nexlevr-tracker.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## What it does
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- A public form where people apply (name, email, domain, portfolio link, message)
+- A Supabase (Postgres) database that stores every application
+- A password-protected `/admin` page that lists applications grouped by domain
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Built with
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js (App Router, Server Actions)
+- Tailwind CSS
+- Supabase (Postgres)
+- Deployed on Vercel
 
-## Learn More
+## How it works
 
-To learn more about Next.js, take a look at the following resources:
+- The form posts to a server action, which validates the input and saves it with the Supabase secret key. The key stays on the server and never reaches the browser.
+- Row Level Security is on for the `applications` table, so the public cannot read or write it directly.
+- The admin page checks a password and sets an httpOnly cookie. It is simple shared-password protection, fine for a demo but not a full user system.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Run it locally
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Clone the repo and install:
+   ```bash
+   git clone https://github.com/ahlamnuru/nexlevr-tracker.git
+   cd nexlevr-tracker
+   npm install
+   ```
+2. Create a Supabase project and run `supabase/schema.sql` in its SQL Editor.
+3. Copy `.env.example` to `.env.local` and fill in your values.
+4. Start it:
+   ```bash
+   npm run dev
+   ```
+5. Open http://localhost:3000 and http://localhost:3000/admin
 
-## Deploy on Vercel
+## What went wrong along the way
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- A Vercel build failed on a broken layout file in an earlier project, so I now run `npm run build` before every push.
+- Saving failed with a row-level security error, then "Invalid API key". The cause was the wrong Supabase key in my env file. Fixing it taught me the difference between the publishable and secret keys.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+Made by Ahlam Nuru Abdu
